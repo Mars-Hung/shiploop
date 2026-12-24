@@ -7,7 +7,7 @@
 > **Stop paying $79–$99/month ($948–$1,188/year) for Canny.**
 > Buy the full TypeScript source code once (**$39**, or **$29** early-bird with code `EARLY29`), deploy to your own Cloudflare Free Tier account in under 15 minutes with Claude Code or Cursor, and own it forever.
 >
-> **[Get Full Source Code on Gumroad &rarr;](https://gumroad.com/l/shiploop)** *(Live Demo: deploying to `shiploop-demo.workers.dev`)*
+> **[Get Full Source Code on Gumroad &rarr;](https://5612218286345.gumroad.com/l/shiploop)** *(Live Demo: deploying to `shiploop-demo.workers.dev`)*
 
 ---
 
@@ -90,4 +90,4 @@ Every purchase includes `AI_SETUP.md` engineered for **Claude Code** and **Curso
 
 This public repository contains documentation, MCP specifications, and preview assets only (licensed under MIT — see [LICENSE](./LICENSE)).
 
-The complete ShipLoop TypeScript source code, D1 migrations, Web UI, Shadow DOM widget, automated test suite, and `AI_SETUP.md` runbook are available via a single-buyer perpetual commercial license on **[Gumroad](https://gumroad.com/l/shiploop)**.
+The complete ShipLoop TypeScript source code, D1 migrations, Web UI, Shadow DOM widget, automated test suite, and `AI_SETUP.md` runbook are available via a single-buyer perpetual commercial license on **[Gumroad](https://5612218286345.gumroad.com/l/shiploop)**.
