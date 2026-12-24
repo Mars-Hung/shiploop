@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShipLoop — Self-Hosted Canny Alternative + Native MCP Server ($39 Once)</title>
+  <meta name="description" content="Replace $99/mo Canny with a clean TypeScript Feedback Board, Public Roadmap, Changelog, Shadow DOM Widget & Remote MCP Server on Cloudflare Workers + D1 Free Tier ($0/mo)." />
+  <meta property="og:title" content="ShipLoop — Self-Hosted Feedback Board, Roadmap, Changelog & MCP Server" />
+  <meta property="og:description" content="Pay $39 once instead of $1,188/yr. Runs on Cloudflare Workers + D1 Free Tier with native Claude Code & Cursor MCP integration." />
+  <meta property="og:image" content="./assets/gumroad-cover.png" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #111c33;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #10b981;
+      --danger: #f87171;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(37, 99, 235, 0.2), transparent 40%),
+        radial-gradient(circle at 10% 30%, rgba(16, 185, 129, 0.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; letter-spacing: -0.02em; }
+    .logo {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #fff; font-size: 16px;
+    }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 11px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05); color: var(--text);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); background: rgba(255,255,255,0.1); }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: transparent; color: #052e16;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #10b981, #059669); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; border-radius: 9px; }
+
+    /* Hero */
+    .hero { padding: 76px 0 56px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 15px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd; font-size: 13px; font-weight: 700;
+      margin-bottom: 22px;
+    }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; }
+    h1 {
+      font-size: clamp(36px, 5.4vw, 60px);
+      line-height: 1.07; font-weight: 900; letter-spacing: -0.035em;
+      max-width: 860px; margin: 0 auto 20px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #60a5fa, #34d399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      font-size: 19px; color: #cbd5e1;
+      max-width: 680px; margin: 0 auto 30px;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+    .coupon-note {
+      font-size: 13px; color: var(--muted);
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+    }
+    .coupon-btn {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px dashed rgba(52, 211, 153, 0.5);
+      color: #6ee7b7; padding: 3px 10px; border-radius: 7px;
+      font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero-img-wrap {
+      margin-top: 40px;
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+    }
+    .hero-img-wrap img { display: block; width: 100%; height: auto; }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 40px; }
+    .sec-head h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 900; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 16px; }
+
+    /* Comparison table */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; }
+    th, td { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: rgba(255,255,255,0.02); }
+    tr:last-child td { border-bottom: 0; }
+    .col-win { background: rgba(16, 185, 129, 0.08); color: #ecfdf5; font-weight: 700; }
+    .bad { color: var(--danger); font-weight: 700; }
+    .good { color: #34d399; font-weight: 800; }
+
+    /* Grid cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: #cbd5e1; }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 9px;
+      background: rgba(59,130,246,0.2); color: #93c5fd;
+      font-weight: 900; font-size: 14px; margin-bottom: 12px;
+    }
+
+    /* MCP Interactive */
+    .mcp-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .tool-btn {
+      font-family: ui-monospace, Menlo, monospace; font-size: 13px;
+      padding: 8px 13px; border-radius: 9px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border); color: #e2e8f0;
+      cursor: pointer; transition: all .15s;
+    }
+    .tool-btn.active, .tool-btn:hover {
+      background: rgba(59,130,246,0.18);
+      border-color: rgba(96,165,250,0.6); color: #ffffff;
+    }
+    .tool-detail {
+      background: #020617; border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; font-size: 14px; color: #cbd5e1;
+      min-height: 76px;
+    }
+    pre.code {
+      background: #020617; border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px; line-height: 1.55; color: #e2e8f0;
+    }
+    .code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* List */
+    ul.check { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    ul.check li { font-size: 14px; color: #cbd5e1; display: flex; gap: 10px; align-items: flex-start; }
+    ul.check li::before { content: "✓"; color: #34d399; font-weight: 900; }
+
+    /* FAQ */
+    .faq { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 13px; padding: 18px 20px;
+    }
+    summary { font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::after { content: "+"; color: var(--muted); font-size: 20px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 14px; color: #cbd5e1; }
+
+    /* Pricing CTA Banner */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(37,99,235,0.22), rgba(16,185,129,0.18));
+      border: 1px solid rgba(96,165,250,0.35);
+      border-radius: 22px; padding: 48px 32px; text-align: center;
+    }
+    .cta-box h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 900; margin-bottom: 12px; }
+    .cta-box p { color: #e2e8f0; max-width: 580px; margin: 0 auto 24px; font-size: 16px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      color: var(--muted); font-size: 13px;
+      text-align: center;
+    }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#"><span class="logo">S</span> ShipLoop</a>
+      <nav class="nav-links">
+        <a href="#compare">Compare</a>
+        <a href="#mcp">MCP Loop</a>
+        <a href="#setup">15-Min Setup</a>
+        <a href="#inside">What's Inside</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://gumroad.com/l/shiploop" target="_blank" rel="noopener noreferrer">Get ShipLoop — $39</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="pill"><span class="dot"></span> Cloudflare Workers + D1 Free Tier &bull; $0/mo Hosting</div>
+        <h1>Self-Hosted <span>Canny Alternative</span> + Native MCP Server</h1>
+        <p class="lead">Own your Feedback Board, Public Roadmap, Changelog, Shadow DOM Widget &amp; Remote MCP Server for <strong>$39 once</strong>. Triage user requests and ship release notes straight from Claude Code &amp; Cursor.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://gumroad.com/l/shiploop" target="_blank" rel="noopener noreferrer">Buy Full Source — $39 Once</a>
+          <a class="btn" href="#mcp">Explore MCP Workflow &darr;</a>
+        </div>
+        <div class="coupon-note">
+          <span>Early-bird launch special (first 25 buyers): <strong>$29</strong> with code</span>
+          <button class="coupon-btn" id="copy-coupon" type="button" title="Copy coupon code">EARLY29</button>
+          <span id="coupon-copied" style="color:#34d399; font-weight:700;"></span>
+        </div>
+        <div class="hero-img-wrap">
+          <img src="./assets/gumroad-cover.png" alt="ShipLoop v1.0 Gumroad product cover showing feedback board and MCP integration" />
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Stop renting a feedback board every month</h2>
+          <p>Paid feedback tools charge per tracked user or per seat. ShipLoop pays for itself in two weeks and runs free on Cloudflare's edge.</p>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Canny Pro</th>
+                <th>Featurebase</th>
+                <th class="col-win">ShipLoop (Self-Hosted)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Annual Cost</td>
+                <td class="bad">$948 – $1,188 / yr (100 users)</td>
+                <td class="bad">$348 – $1,188+ / yr / seat</td>
+                <td class="col-win good">$39 One-Time ($29 Early Bird)</td>
+              </tr>
+              <tr>
+                <td>Monthly Hosting</td>
+                <td>Included in subscription</td>
+                <td>Included in subscription</td>
+                <td class="col-win">$0 / mo (Cloudflare Free Tier)</td>
+              </tr>
+              <tr>
+                <td>Tracked Users &amp; Seats</td>
+                <td>Strict tiers ($529/mo @ 1k users)</td>
+                <td>Per-seat billing</td>
+                <td class="col-win">Unlimited</td>
+              </tr>
+              <tr>
+                <td>Feedback + Roadmap + Changelog</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td class="col-win">Yes (Single Worker + D1)</td>
+              </tr>
+              <tr>
+                <td>Embeddable Website Widget</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td class="col-win">Yes (1-line Shadow DOM /widget.js)</td>
+              </tr>
+              <tr>
+                <td>Native Remote MCP Server (/mcp)</td>
+                <td>No</td>
+                <td>No</td>
+                <td class="col-win good">Yes (9 Tools + 2 Live Resources)</td>
+              </tr>
+              <tr>
+                <td>RFC 4180 Safe CSV Export</td>
+                <td>Paid plans</td>
+                <td>Paid plans</td>
+                <td class="col-win">Yes (REST + MCP + Admin UI)</td>
+              </tr>
+              <tr>
+                <td>Full TypeScript Source Ownership</td>
+                <td>No</td>
+                <td>No</td>
+                <td class="col-win good">100% Yours to Customize</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Built for the Claude Code &amp; Cursor workflow</h2>
+          <p>ShipLoop includes a spec-compliant Remote MCP Server (Streamable HTTP, 2025-03-26) at <code>/mcp</code> so your AI coding assistant closes the loop from user request to shipped changelog.</p>
+        </div>
+        <div class="hero-img-wrap" style="margin-top:0; margin-bottom:28px;">
+          <img src="./assets/mcp-workflow.png" alt="ShipLoop 4-step MCP closed loop workflow diagram" />
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="code-head">
+              <span>9 Built-In MCP Tools (click to inspect)</span>
+              <span style="color:#6ee7b7;">+ 2 Resources</span>
+            </div>
+            <div class="mcp-tools" id="mcp-tools"></div>
+            <div class="tool-detail" id="tool-detail"></div>
+          </div>
+          <div class="card">
+            <div class="code-head">
+              <span>Drop-In .cursor/mcp.json Config</span>
+              <button class="btn btn-sm" id="copy-mcp" type="button" style="padding:4px 10px; font-size:12px;">Copy JSON</button>
+            </div>
+            <pre class="code" id="mcp-snippet">{
+  "mcpServers": {
+    "shiploop": {
+      "url": "https://your-shiploop.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ADMIN_API_KEY"
+      }
+    }
+  }
+}</pre>
+            <p style="margin-top:12px; font-size:13px; color:var(--muted);">Resources included: <code>shiploop://summary</code> (live stats + top 10 open requests) and <code>shiploop://roadmap</code> (Planned, In Progress, Shipped).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Live on your Cloudflare account in under 15 minutes</h2>
+          <p>Every purchase includes <code>AI_SETUP.md</code> — a battle-tested runbook designed for Claude Code &amp; Cursor to deploy on the first try.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-badge">1</div>
+            <h3>Download &amp; Open</h3>
+            <p>Unzip <code>shiploop-v1.0.0.zip</code> and open the folder in Claude Code or Cursor. Zero Docker, zero native C++ build headaches.</p>
+          </div>
+          <div class="card">
+            <div class="step-badge">2</div>
+            <h3>Paste One Prompt</h3>
+            <p>Say: <em>"Follow AI_SETUP.md to customize branding and deploy ShipLoop to my Cloudflare account."</em> Your AI runs tests, creates D1, applies migrations, and sets secrets.</p>
+          </div>
+          <div class="card">
+            <div class="step-badge">3</div>
+            <h3>Embed &amp; Connect</h3>
+            <p>Drop the 1-line <code>&lt;script src=".../widget.js"&gt;</code> tag onto your site and add <code>/mcp</code> to Cursor or Claude Code.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inside">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Clean, production-grade TypeScript — zero vibe-code slop</h2>
+          <p>Engineered for reliability so it deploys cleanly on the first run and is a joy to extend.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>What's Inside the Buyer ZIP (26 Files)</h3>
+            <ul class="check">
+              <li><strong>Hono + Strict TypeScript + Zod</strong> runtime validation on every REST &amp; MCP input</li>
+              <li><strong>Cloudflare D1 SQLite schema</strong> (4 indexed tables + optional demo seed data)</li>
+              <li><strong>Constant-time Bearer auth</strong>, SHA-256 voter hashing, honeypot anti-spam</li>
+              <li><strong>RFC 4180 CSV export</strong> with spreadsheet formula-injection neutralization</li>
+              <li><strong>Slack &amp; Discord webhooks</strong> via non-blocking <code>waitUntil()</code></li>
+              <li><strong>15/15 automated Vitest tests</strong> using Node 24 built-in <code>node:sqlite</code></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Simple Commercial License</h3>
+            <ul class="check">
+              <li><strong>Perpetual one-time purchase</strong> — no recurring subscriptions ever</li>
+              <li><strong>Unlimited deployments</strong> for your personal, company, and managed client projects</li>
+              <li><strong>Unlimited seats &amp; tracked users</strong> — zero artificial paywalls</li>
+              <li><strong>Full v1.x updates included</strong> at no extra cost</li>
+              <li>Private repos allowed; no reselling or publishing the source publicly</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Does it really run on Cloudflare's $0 Free Tier?</summary>
+            <p>Yes. ShipLoop uses only Cloudflare Workers and D1 SQLite — no paid Queues or Durable Objects. Cloudflare's Free Tier includes 100,000 Worker requests/day and 5 million D1 reads/day, which easily handles thousands of active users.</p>
+          </details>
+          <details>
+            <summary>Can I customize the brand name, colors, and domain?</summary>
+            <p>Yes. Set <code>PRODUCT_NAME</code>, <code>PRODUCT_TAGLINE</code>, and <code>ACCENT_COLOR</code> in <code>wrangler.toml</code>, attach any custom domain in Cloudflare Workers (e.g., <code>feedback.yourdomain.com</code>), or modify the TypeScript/HTML directly.</p>
+          </details>
+          <details>
+            <summary>How does the Remote MCP Server authenticate?</summary>
+            <p><code>POST /mcp</code> is protected by <code>Authorization: Bearer &lt;ADMIN_API_KEY&gt;</code> using constant-time comparison. Your public feedback board remains open for users to browse and vote, while admin mutations and MCP tools stay locked to your secret key.</p>
+          </details>
+          <details>
+            <summary>What Node.js version is required?</summary>
+            <p>Node.js 22.5+ (Node 24 recommended) so the automated Vitest suite runs directly on built-in <code>node:sqlite</code> with zero native compilation.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="cta-box">
+          <h2>Own your feedback loop today.</h2>
+          <p>Download the full verified ShipLoop v1.0.0 source kit, deploy to Cloudflare Free Tier in 15 minutes, and never pay $99/mo for a feedback board again.</p>
+          <a class="btn btn-primary" href="https://gumroad.com/l/shiploop" target="_blank" rel="noopener noreferrer">Get ShipLoop — $39 Once (Code EARLY29 for $29)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>ShipLoop v1.0.0</strong> &bull; Built on Cloudflare Workers + D1 &bull; Single-buyer commercial source license.</p>
+    </div>
+  </footer>
+
+  <script>
+    const TOOLS = [
+      ["list_feedback", "Filter feedback items by status, category, or search keyword, sorted by top votes or newest."],
+      ["get_feedback_detail", "Fetch the full description, vote count, team note, and complete comment thread for any item."],
+      ["create_feedback", "Capture a new feature request or bug directly from a support chat, user call, or IDE session."],
+      ["update_feedback_status", "Move an item across open, under_review, planned, in_progress, shipped, or declined with an optional team note."],
+      ["add_admin_comment", "Post an official TEAM-badged reply on any feedback item."],
+      ["get_roadmap_summary", "Retrieve live board statistics and the grouped Planned / In Progress / Shipped roadmap."],
+      ["publish_changelog", "Publish a versioned Markdown release note and automatically flip linked feedback IDs to shipped."],
+      ["list_changelog", "List recent published changelog releases in reverse chronological order."],
+      ["export_feedback_csv", "Export filtered feedback as RFC 4180 CSV with formula-injection neutralization."]
+    ];
+
+    const toolsEl = document.getElementById("mcp-tools");
+    const detailEl = document.getElementById("tool-detail");
+
+    function selectTool(idx) {
+      const [name, desc] = TOOLS[idx];
+      toolsEl.querySelectorAll(".tool-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      detailEl.innerHTML = "<strong style='color:#93c5fd; font-family:ui-monospace,Menlo,monospace;'>" + name + "</strong><p style='margin-top:6px;'>" + desc + "</p>";
+    }
+
+    TOOLS.forEach(([name], idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tool-btn" + (idx === 0 ? " active" : "");
+      btn.textContent = name;
+      btn.addEventListener("click", () => selectTool(idx));
+      toolsEl.appendChild(btn);
+    });
+    selectTool(0);
+
+    document.getElementById("copy-coupon").addEventListener("click", () => {
+      navigator.clipboard?.writeText("EARLY29");
+      const el = document.getElementById("coupon-copied");
+      el.textContent = "Copied!";
+      setTimeout(() => { el.textContent = ""; }, 1800);
+    });
+
+    document.getElementById("copy-mcp").addEventListener("click", (e) => {
+      navigator.clipboard?.writeText(document.getElementById("mcp-snippet").textContent);
+      e.target.textContent = "Copied!";
+      setTimeout(() => { e.target.textContent = "Copy JSON"; }, 1800);
+    });
+  </script>
+</body>
+</html>
