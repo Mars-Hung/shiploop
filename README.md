@@ -7,7 +7,7 @@
 > **Stop paying $79–$99/month ($948–$1,188/year) for Canny.**
 > Buy the full TypeScript source code once (**$39**, or **$29** early-bird with code `EARLY29`), deploy to your own Cloudflare Free Tier account in under 15 minutes with Claude Code or Cursor, and own it forever.
 >
-> **[Get Full Source Code on Gumroad &rarr;](https://5612218286345.gumroad.com/l/shiploop)** *(Live Demo: deploying to `shiploop-demo.workers.dev`)*
+> **[Get Full Source Code on Gumroad &rarr;](https://5612218286345.gumroad.com/l/shiploop)** &bull; **[Try Interactive Live Demo &rarr;](https://shiploop-demo.u9035029.workers.dev)**
 
 ---
 
