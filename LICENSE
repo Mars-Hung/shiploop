@@ -1,0 +1,23 @@
+MIT License (Documentation & Teaser Assets Only)
+
+Copyright (c) 2026 ShipLoop
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the documentation, specifications, and preview assets in this public teaser
+repository (the "Docs"), to deal in the Docs without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, and
+distribute copies of the Docs, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Docs.
+
+NOTE ON COMMERCIAL SOURCE CODE:
+This MIT license applies ONLY to the public documentation, MCP specification,
+and preview assets contained in this repository. The full ShipLoop application
+source code (TypeScript Worker, D1 migrations, Web UI, Shadow DOM widget, and
+test suite) is NOT included here and is distributed separately under the
+ShipLoop Commercial Source License via Gumroad (https://gumroad.com/l/shiploop).
+
+THE DOCS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
