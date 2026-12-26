@@ -16,7 +16,7 @@
 - **$0/Month Edge Hosting:** Runs 100% on Cloudflare Workers + D1 SQLite Free Tier (100,000 requests/day, 5M D1 reads/day — no Docker, no VPS, no paid Queues or Durable Objects).
 - **Native Remote MCP Server (`/mcp`):** Plug your feedback board straight into **Cursor** or **Claude Code** over Streamable HTTP (protocol `2025-03-26`). Triage user requests, update roadmap statuses, post official team replies, and publish changelog releases without leaving your IDE.
 - **1-Line Shadow DOM Widget (`/widget.js`):** Zero-dependency floating feedback modal that never clashes with your site's CSS.
-- **Production-Grade TypeScript:** Hono + Zod validation, constant-time Bearer auth, SHA-256 voter hashing, honeypot anti-spam, RFC 4180 CSV export with formula-injection neutralization, Slack/Discord webhooks, and 15/15 automated Vitest tests.
+- **Production-Grade TypeScript:** Hono + Zod validation, constant-time Bearer auth, SHA-256 voter hashing, honeypot anti-spam, RFC 4180 CSV export with formula-injection neutralization, Slack/Discord webhooks, and 20/20 automated Vitest tests.
 
 ---
 
@@ -36,6 +36,12 @@
 ## The MCP Closed Loop
 
 ![ShipLoop MCP Workflow](./assets/mcp-workflow.png)
+
+### Try the Live MCP Playground (No Sign-Up)
+
+Open **[https://shiploop-demo.u9035029.workers.dev](https://shiploop-demo.u9035029.workers.dev)** and click **`▶ Watch AI Ship a Feature (3-Step MCP Demo)`** to execute 3 real JSON-RPC 2.0 MCP calls directly against live Cloudflare D1 (`list_feedback` &rarr; `add_admin_comment` &rarr; `publish_changelog`) and watch the Feedback Board, Public Roadmap, and Changelog update in real time.
+
+![ShipLoop Live MCP Playground](./assets/live-mcp-demo.png)
 
 Add ShipLoop to `.cursor/mcp.json` or Claude Code:
 
